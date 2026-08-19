@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #e1bee7);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Balloons & Confetti Container */
+        #animation-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 45px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            opacity: 0.8;
+            animation: floatUp 6s ease-in infinite;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            width: 2px;
+            height: 15px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Main Card Slider */
+        .card-container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            width: 90%;
+            max-width: 480px;
+            min-height: 420px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #4a148c;
+            font-size: 17px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .page-number {
+            font-size: 12px;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #d81b60;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+        }
+
+        button:hover {
+            background: #ad1457;
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* Audio Controls */
+        .music-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-size: 20px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Music Toggle -->
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵</button>
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="animation-container"></div>
+
+    <div class="card-container">
+        <!-- Page 1 -->
+        <div class="page active">
+            <h1>🎂 Happy Birthday!</h1>
+            <p>आज का दिन बहुत खास है क्योंकि आज तुम्हारा जन्मदिन है। यह छोटा सा तोहफा सिर्फ तुम्हारे चेहरे पर मुस्कान लाने के लिए!</p>
+            <div class="page-number">1 / 8</div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page">
+            <h1>✨ एक प्यारी सी दोस्ती</h1>
+            <p>जिंदगी में बहुत से लोग मिलते हैं, लेकिन कुछ लोग दिल के बेहद करीब बन जाते हैं। तुम्हारी दोस्ती मेरे लिए सबसे अनमोल है।</p>
+            <div class="page-number">2 / 8</div>
+        </div>
+
+        <!-- Page 3 -->
+        <div class="page">
+            <h1>🌟 वो खास यादें</h1>
+            <p>(यहाँ आप अपनी पहली मुलाकात या कोई खास याद लिख सकते हैं...)</p>
+            <div class="page-number">3 / 8</div>
+        </div>
+
+        <!-- Page 4 -->
+        <div class="page">
+            <h1>💫 तुम्हारी खासियत</h1>
+            <p>तुम्हारी सादगी, हर बात पर साथ देना और हमेशा मुस्कुराते रहना—यही बातें तुम्हें सबसे अलग बनाती हैं।</p>
+            <div class="page-number">4 / 8</div>
+        </div>
+
+        <!-- Page 5 -->
+        <div class="page">
+            <h1>💌 Secret Note</h1>
+            <p>(यहाँ आप अपना सीक्रेट मैसेज लिख सकते हैं...)</p>
+            <div class="page-number">5 / 8</div>
+        </div>
+
+        <!-- Page 6 -->
+        <div class="page">
+            <h1>🌸 छोटी सी दुआ</h1>
+            <p>खुदा करे तुम्हारी हर ख्वाहिश पूरी हो, गम कभी तुम्हारे पास न आए और तुम्हारी जिंदगी खुशियों से महकती रहे।</p>
+            <div class="page-number">6 / 8</div>
+        </div>
+
+        <!-- Page 7 -->
+        <div class="page">
+            <h1>💖 दिल की बात</h1>
+            <p>(यहाँ अपनी और कोई खास बात या शायरी जोड़ें...)</p>
+            <div class="page-number">7 / 8</div>
+        </div>
+
+        <!-- Page 8 -->
+        <div class="page">
+            <h1>🎉 Once Again, Happy Birthday!</h1>
+            <p>Have an amazing day and a wonderful year ahead! पार्टी कब दे रहे हो? 😉</p>
+            <div class="page-number">8 / 8</div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="btn-group">
+            <button id="prevBtn" onclick="changePage(-1)" disabled>Previous</button>
+            <button id="nextBtn" onclick="changePage(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function updatePages() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentPage);
+            });
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === pages.length - 1;
+        }
+
+        function changePage(direction) {
+            currentPage += direction;
+            updatePages();
+            
+            // First click on Next automatically starts music if supported by browser
+            if (!isPlaying) {
+                toggleMusic();
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            } else {
+                bgMusic.play().catch(e => console.log("Audio play blocked until click"));
+                document.getElementById('musicToggle').innerText = '🎵';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Generate Balloons
+        const animContainer = document.getElementById('animation-container');
+        const colors = ['#ff4081', '#7c4dff', '#00e676', '#ffeb3b', '#ff5722', '#00b0ff'];
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            animContainer.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 7000);
+        }
+
+        setInterval(createBalloon, 600);
+    </script>
+</body>
+      </html>
+  
